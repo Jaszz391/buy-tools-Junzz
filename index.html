@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Buy Script Tools</title>
+<style>
+:root{--glass-bg: rgba(255,255,255,0.06);--accent: rgba(255,255,255,0.9);}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family:monospace;
+  color:var(--accent);
+  background-image:url('https://files.catbox.moe/2jtefs.jpg');
+  background-size:cover;
+  background-position:center;
+}
+.container{
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  backdrop-filter: blur(6px);
+  background:rgba(0,0,0,0.4);
+  padding:20px;
+}
+.header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+.header h1{margin:0;font-size:1.2rem}
+.music-btn{
+  background:var(--glass-bg);
+  border:1px solid rgba(255,255,255,0.1);
+  padding:6px 10px;
+  border-radius:8px;
+  cursor:pointer;
+  color:var(--accent);
+}
+.cards{
+  margin-top:20px;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:16px;
+}
+.card{
+  background:rgba(0,0,0,0.3);
+  padding:16px;
+  border-radius:10px;
+  border:1px solid rgba(255,255,255,0.1);
+}
+.card h2{margin-top:0}
+.price{margin:6px 0 12px 0}
+select{
+  background:rgba(0,0,0,0.4);
+  border:1px solid rgba(255,255,255,0.1);
+  color:var(--accent);
+  padding:6px;
+  border-radius:6px;
+}
+.btn{
+  background:var(--glass-bg);
+  border:1px solid rgba(255,255,255,0.1);
+  color:var(--accent);
+  padding:6px 10px;
+  border-radius:6px;
+  cursor:pointer;
+}
+.toast{
+  position:fixed;
+  bottom:20px;
+  left:50%;
+  transform:translateX(-50%);
+  background:rgba(0,0,0,0.7);
+  padding:8px 12px;
+  border-radius:6px;
+  color:#fff;
+  display:none;
+}
+</style>
+</head>
+<body>
+<div class="container">
+  <header class="header">
+    <h1>Buy Script Tools</h1>
+    <button id="musicBtn" class="music-btn">🔊</button>
+  </header>
+
+  <section class="cards">
+    <div class="card">
+      <h2>Tools — DDos MC</h2>
+      <p class="price">Harga: <strong>5.000</strong></p>
+      <select id="method100">
+        <option value="wa">WhatsApp</option>
+        <option value="tg">Telegram</option>
+        <option value="dana">DANA</option>
+      </select>
+      <button class="btn" onclick="buy('100')">Buy</button>
+    </div>
+
+    <div class="card">
+      <h2>Tools — DDos web</h2>
+      <p class="price">Harga: <strong>4.000</strong></p>
+      <select id="method50">
+        <option value="wa">WhatsApp</option>
+        <option value="tg">Telegram</option>
+        <option value="dana">DANA</option>
+      </select>
+      <button class="btn" onclick="buy('50')">Buy</button>
+    </div>
+  </section>
+</div>
+
+<audio id="bgAudio" loop>
+  <source src="https://files.catbox.moe/3xv5n7.mp3" type="audio/mpeg">
+</audio>
+<div id="toast" class="toast"></div>
+
+<script>
+const CONFIG = {
+  WA: '6282132012101',
+  DANA: '081326520358',
+  TG: 'https://t.me/peler4youX',
+  WA_MSG: 'Bang, nak beli scriptnya - saya pilih paket: '
+};
+
+function showToast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;
+  t.style.display='block';
+  setTimeout(()=>t.style.display='none',2000);
+}
+
+function buy(type){
+  const method = document.getElementById(type==='100'?'method100':'method50').value;
+  const paket = type==='100'?'tools fitur 100':'tools fitur 50';
+  if(method==='wa'){
+    window.open(`https://wa.me/${CONFIG.WA}?text=${encodeURIComponent(CONFIG.WA_MSG+paket)}`,'_blank');
+  } else if(method==='tg'){
+    window.open(CONFIG.TG,'_blank');
+  } else if(method==='dana'){
+    navigator.clipboard.writeText(CONFIG.DANA).then(()=>showToast('Nomor DANA disalin'));
+  }
+}
+
+const audio = document.getElementById('bgAudio');
+let playing = false;
+document.getElementById('musicBtn').addEventListener('click',()=>{
+  if(!playing){audio.play();playing=true;musicBtn.textContent='🔈';}
+  else {audio.pause();playing=false;musicBtn.textContent='🔊';}
+});
+</script>
+</body>
+</html>
